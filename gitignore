@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+ephe/
+*.log
+.DS_Store

@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Destiny - AI Vedic Kundli Analysis</title>
+    <style>
+        /* ============ CSS Variables for Theming ============ */
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #f59e0b;
+            --accent-color: #ec4899;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --card-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-cosmic: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 50%, #ec4899 100%);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.4);
+            --shadow-lg: 0 8px 16px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ============ Base Styles ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* ============ Header ============ */
+        .header {
+            background: var(--gradient-cosmic);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="40" opacity="0.1">✨</text></svg>') repeat;
+            opacity: 0.1;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ Container ============ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* ============ Form Styles ============ */
+        .input-form {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-group small {
+            margin-top: 0.25rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ============ Buttons ============ */
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--card-hover);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        /* ============ Loading Spinner ============ */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============ Results Section ============ */
+        .results {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-header {
+            background: var(--gradient-2);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .results-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .basic-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card .label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-card .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        /* ============ Tabs ============ */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .tab:hover {
+            background: var(--card-hover);
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        /* ============ Chart Container ============ */
+        .chart-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+            position: relative;
+        }
+
+        #kundliChart {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ============ Planet Cards ============ */
+        .planets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .planet-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .planet-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .planet-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+        }
+
+        .planet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .planet-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .planet-symbol {
+            font-size: 1.5rem;
+        }
+
+        .planet-strength {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .strength-bar {
+            width: 60px;
+            height: 8px;
+            background: var(--dark-bg);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            background: var(--gradient-3);
+            transition: width 0.5s;
+        }
+
+        .planet-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .planet-detail {
+            font-size: 0.9rem;
+        }
+
+        .planet-detail .label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .planet-detail .value {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .badge-exalted {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .badge-debilitated {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .badge-own {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .badge-retrograde {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+
+        .badge-combust {
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            color: white;
+        }
+
+        /* ============ Insights Section ============ */
+        .insights-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .insight-block {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .insight-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .insight-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .insight-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .insight-content p {
+            margin-bottom: 1rem;
+        }
+
+        .insight-content strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .insight-content ul, .insight-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .insight-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ============ Yogas Section ============ */
+        .yogas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .yoga-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, var(--card-hover) 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent-color);
+            transition: all 0.3s;
+        }
+
+        .yoga-card:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .yoga-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .yoga-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .yoga-effects {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .yoga-strength {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ============ Dasha Timeline ============ */
+        .dasha-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .dasha-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s;
+        }
+
+        .dasha-item:hover {
+            background: var(--card-hover);
+            transform: translateX(8px);
+        }
+
+        .dasha-item.current {
+            border-left-color: var(--success-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .dasha-planet {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .dasha-period {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ============ Aspects Visualization ============ */
+        .aspects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .aspect-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .aspect-planets {
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .aspect-details {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* ============ Footer ============ */
+        .footer {
+            background: var(--card-bg);
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-cosmic);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-credits {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .credit-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .credit-icon {
+            font-size: 1.2rem;
+        }
+
+        /* ============ Responsive Design ============ */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                width: 100%;
+                text-align: center;
+            }
+
+            .planets-grid,
+            .yogas-grid,
+            .aspects-container {
+                grid-template-columns: 1fr;
+            }
+
+            .basic-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============ Utility Classes ============ */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: 2rem; }
+
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ============ Print Styles ============ */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .input-form,
+            .tabs,
+            .btn {
+                display: none;
+            }
+
+            .results {
+                display: block !important;
+            }
+
+            .planet-card,
+            .yoga-card,
+            .insights-section {
+                break-inside: avoid;
+            }
+        }
+
+        /* ============ Chart Styles ============ */
+        .chart-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .chart-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary-light);
+        }
+
+        /* Strength Radar */
+        .radar-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        /* House Details Table */
+        .houses-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .houses-table th,
+        .houses-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .houses-table th {
+            background: var(--card-hover);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .houses-table tr:hover {
+            background: var(--card-hover);
+        }
+
+        /* Export Button */
+        .export-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .export-btn:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg), 0 0 20px var(--accent-color);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            cursor: help;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>✨ Cosmic Destiny ✨</h1>
+        <p>AI-Powered Vedic Kundli Analysis - Unlock Your Astrological Blueprint</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Input Form -->
+        <div class="input-form">
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary-light);">📋 Enter Birth Details</h2>
+            <form id="kundliForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date of Birth *</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Time of Birth *</label>
+                        <input type="time" id="time" name="time" required>
+                        <small>Enter exact birth time for accurate results</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timezone">Timezone</label>
+                        <select id="timezone" name="timezone">
+                            <option value="Asia/Kolkata">India (IST)</option>
+                            <option value="America/New_York">USA - New York (EST)</option>
+                            <option value="America/Chicago">USA - Chicago (CST)</option>
+                            <option value="America/Denver">USA - Denver (MST)</option>
+                            <option value="America/Los_Angeles">USA - Los Angeles (PST)</option>
+                            <option value="Europe/London">UK (GMT)</option>
+                            <option value="Europe/Paris">Europe - Paris (CET)</option>
+                            <option value="Asia/Dubai">UAE (GST)</option>
+                            <option value="Asia/Singapore">Singapore (SGT)</option>
+                            <option value="Australia/Sydney">Australia - Sydney (AEDT)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="latitude">Latitude *</label>
+                        <input type="number" id="latitude" name="latitude" step="0.0001" value="28.6139" required>
+                        <small>Decimal format (e.g., 28.6139)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="longitude">Longitude *</label>
+                        <input type="number" id="longitude" name="longitude" step="0.0001" value="77.2090" required>
+                        <small>Decimal format (e.g., 77.2090)</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="deepseek_api_key">DeepSeek API Key (Optional for AI Insights)</label>
+                    <input type="password" id="deepseek_api_key" name="deepseek_api_key" placeholder="sk-...">
+                    <small>Get your API key from <a href="https://platform.deepseek.com" target="_blank" style="color: var(--primary-light);">DeepSeek Platform</a>. Leave blank for standard analysis.</small>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        Generate Kundli
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results">
+            <!-- Results Header -->
+            <div class="results-header">
+                <h2 id="resultName">Kundli Report</h2>
+                <div class="basic-info" id="basicInfo">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs" id="tabsContainer">
+                <button class="tab active" onclick="switchTab('chart')">🔮 Birth Chart</button>
+                <button class="tab" onclick="switchTab('planets')">🪐 Planets</button>
+                <button class="tab" onclick="switchTab('houses')">🏠 Houses</button>
+                <button class="tab" onclick="switchTab('yogas')">⭐ Yogas</button>
+                <button class="tab" onclick="switchTab('dasha')">⏳ Dasha</button>
+                <button class="tab" onclick="switchTab('aspects')">🔗 Aspects</button>
+                <button class="tab" onclick="switchTab('insights')">💡 AI Insights</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="tab-chart" class="tab-content active">
+                <div class="chart-section">
+                    <h3 class="chart-title">Vedic Birth Chart (Rashi Chart)</h3>
+                    <div class="chart-container">
+                        <canvas id="kundliChart" width="600" height="600"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-section mt-4">
+                    <h3 class="chart-title">Navamsa Chart (D9)</h3>
+                    <div class="chart-container">
+                        <canvas id="navamsaChart" width="600" height="600"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-planets" class="tab-content">
+                <div class="chart-section">
+                    <h3 class="chart-title">Planetary Positions & Strength</h3>
+                    <div class="planets-grid" id="planetsGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-houses" class="tab-content">
+                <div class="chart-section">
+                    <h3 class="chart-title">House Analysis</h3>
+                    <table class="houses-table" id="housesTable">
+                        <thead>
+                            <tr>
+                                <th>House</th>
+                                <th>Sign</th>
+                                <th>Planets</th>
+                                <th>Significance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="housesTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-yogas" class="tab-content">
+                <div class="chart-section">
+                    <h3 class="chart-title">Astrological Yogas (Combinations)</h3>
+                    <div class="yogas-grid" id="yogasGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-dasha" class="tab-content">
+                <div class="chart-section">
+                    <h3 class="chart-title">Vimshottari Dasha Timeline</h3>
+                    <div class="dasha-timeline" id="dashaTimeline">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-aspects" class="tab-content">
+                <div class="chart-section">
+                    <h3 class="chart-title">Planetary Aspects</h3>
+                    <div class="aspects-container" id="aspectsContainer">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-insights" class="tab-content">
+                <div id="insightsContainer">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Button -->
+    <button class="export-btn hidden" id="exportBtn" onclick="exportPDF()" title="Export as PDF">📄</button>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-title">Cosmic Destiny - AI Vedic Astrology</div>
+            <p class="footer-text">
+                Experience the ancient wisdom of Vedic astrology enhanced with modern AI technology. 
+                Our comprehensive Kundli analysis provides deep insights into your personality, 
+                career, relationships, health, and spiritual path.
+            </p>
+            <div class="footer-credits">
+                <div class="credit-item">
+                    <span class="credit-icon">👨‍💻</span>
+                    <span>Developed by <strong>Viral Patel</strong></span>
+                </div>
+                <div class="credit-item">
+                    <span class="credit-icon">🤖</span>
+                    <span>AI Powered by <strong>DeepSeek</strong></span>
+                </div>
+                <div class="credit-item">
+                    <span class="credit-icon">⚡</span>
+                    <span>Enhanced with <strong>Claude AI</strong></span>
+                </div>
+            </div>
+            <p class="footer-text mt-3" style="font-size: 0.85rem; opacity: 0.7;">
+                © 2024 Cosmic Destiny. For educational and entertainment purposes. 
+                Consult professional astrologers for important life decisions.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ============ Global Variables ============
+        let currentKundliData = null;
+
+        // ============ Form Submission ============
+        document.getElementById('kundliForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span>Calculating...';
+
+            const formData = {
+                name: document.getElementById('name').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                timezone: document.getElementById('timezone').value,
+                latitude: parseFloat(document.getElementById('latitude').value),
+                longitude: parseFloat(document.getElementById('longitude').value),
+                deepseek_api_key: document.getElementById('deepseek_api_key').value
+            };
+
+            try {
+                const response = await fetch('/api/kundli', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Calculation failed');
+                }
+
+                const data = await response.json();
+                currentKundliData = data;
+                displayResults(data);
+                
+                // Show export button
+                document.getElementById('exportBtn').classList.remove('hidden');
+                
+                // Scroll to results
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+
+            } catch (error) {
+                alert('Error: ' + error.message);
+                console.error(error);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Generate Kundli';
+            }
+        });
+
+        // ============ Display Results ============
+        function displayResults(data) {
+            // Show results section
+            document.getElementById('results').style.display = 'block';
+
+            // Update header
+            document.getElementById('resultName').textContent = `${data.name}'s Kundli`;
+
+            // Basic info
+            const basicInfo = document.getElementById('basicInfo');
+            basicInfo.innerHTML = `
+                <div class="info-card">
+                    <div class="label">Ascendant</div>
+                    <div class="value">${data.lagna.sign}</div>
+                </div>
+                <div class="info-card">
+                    <div class="label">Nakshatra</div>
+                    <div class="value">${data.lagna.nakshatra}</div>
+                </div>
+                <div class="info-card">
+                    <div class="label">Moon Sign</div>
+                    <div class="value">${data.planets.find(p => p.name === 'Moon').sign}</div>
+                </div>
+                <div class="info-card">
+                    <div class="label">Current Dasha</div>
+                    <div class="value">${data.dasha.current_mahadasha}</div>
+                </div>
+            `;
+
+            // Draw charts
+            drawKundliChart(data);
+            drawNavamsaChart(data);
+
+            // Populate planets
+            displayPlanets(data.planets);
+
+            // Populate houses
+            displayHouses(data.houses);
+
+            // Display yogas
+            displayYogas(data.yogas);
+
+            // Display dasha
+            displayDasha(data.dasha);
+
+            // Display aspects
+            displayAspects(data.aspects);
+
+            // Display insights
+            displayInsights(data.ai_insights);
+        }
+
+        // ============ Chart Drawing ============
+        function drawKundliChart(data) {
+            const canvas = document.getElementById('kundliChart');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const size = 400;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw diamond chart
+            ctx.strokeStyle = '#6366f1';
+            ctx.lineWidth = 2;
+
+            // Outer diamond
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - size/2);
+            ctx.lineTo(centerX + size/2, centerY);
+            ctx.lineTo(centerX, centerY + size/2);
+            ctx.lineTo(centerX - size/2, centerY);
+            ctx.closePath();
+            ctx.stroke();
+
+            // Inner lines
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - size/2);
+            ctx.lineTo(centerX, centerY + size/2);
+            ctx.moveTo(centerX - size/2, centerY);
+            ctx.lineTo(centerX + size/2, centerY);
+            ctx.stroke();
+
+            // Diagonal lines
+            ctx.beginPath();
+            ctx.moveTo(centerX - size/2, centerY);
+            ctx.lineTo(centerX, centerY - size/2);
+            ctx.lineTo(centerX + size/2, centerY);
+            ctx.lineTo(centerX, centerY + size/2);
+            ctx.lineTo(centerX - size/2, centerY);
+            ctx.moveTo(centerX, centerY - size/2);
+            ctx.lineTo(centerX, centerY + size/2);
+            ctx.moveTo(centerX - size/2, centerY);
+            ctx.lineTo(centerX + size/2, centerY);
+            ctx.stroke();
+
+            // House positions (North Indian style)
+            const housePositions = [
+                { x: centerX, y: centerY - size/4 - 40 }, // 1
+                { x: centerX + size/8, y: centerY - size/4 - 20 }, // 2
+                { x: centerX + size/4, y: centerY - size/8 }, // 3
+                { x: centerX + size/4 + 20, y: centerY }, // 4
+                { x: centerX + size/4, y: centerY + size/8 }, // 5
+                { x: centerX + size/8, y: centerY + size/4 + 20 }, // 6
+                { x: centerX, y: centerY + size/4 + 40 }, // 7
+                { x: centerX - size/8, y: centerY + size/4 + 20 }, // 8
+                { x: centerX - size/4, y: centerY + size/8 }, // 9
+                { x: centerX - size/4 - 20, y: centerY }, // 10
+                { x: centerX - size/4, y: centerY - size/8 }, // 11
+                { x: centerX - size/8, y: centerY - size/4 - 20 } // 12
+            ];
+
+            // Draw house numbers
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'center';
+            housePositions.forEach((pos, i) => {
+                ctx.fillText((i + 1).toString(), pos.x, pos.y);
+            });
+
+            // Draw planets in houses
+            ctx.font = 'bold 16px Arial';
+            data.planets.forEach(planet => {
+                const house = planet.house - 1;
+                const pos = housePositions[house];
+                
+                // Color based on strength
+                if (planet.strength > 70) {
+                    ctx.fillStyle = '#10b981';
+                } else if (planet.strength > 50) {
+                    ctx.fillStyle = '#f59e0b';
+                } else {
+                    ctx.fillStyle = '#ef4444';
+                }
+
+                // Draw planet symbol/name
+                const offset = (house % 3) * 15;
+                ctx.fillText(planet.symbol, pos.x, pos.y + 20 + offset);
+                
+                // Retrograde indicator
+                if (planet.retrograde) {
+                    ctx.fillStyle = '#8b5cf6';
+                    ctx.font = '10px Arial';
+                    ctx.fillText('℞', pos.x + 12, pos.y + 18 + offset);
+                    ctx.font = 'bold 16px Arial';
+                }
+            });
+
+            // Ascendant marker
+            ctx.fillStyle = '#ec4899';
+            ctx.font = 'bold 20px Arial';
+            ctx.fillText('ASC', centerX, centerY - size/4 - 60);
+        }
+
+        function drawNavamsaChart(data) {
+            const canvas = document.getElementById('navamsaChart');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const size = 400;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw diamond chart (similar to Rashi)
+            ctx.strokeStyle = '#8b5cf6';
+            ctx.lineWidth = 2;
+
+            // Outer diamond
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - size/2);
+            ctx.lineTo(centerX + size/2, centerY);
+            ctx.lineTo(centerX, centerY + size/2);
+            ctx.lineTo(centerX - size/2, centerY);
+            ctx.closePath();
+            ctx.stroke();
+
+            // Inner lines
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - size/2);
+            ctx.lineTo(centerX, centerY + size/2);
+            ctx.moveTo(centerX - size/2, centerY);
+            ctx.lineTo(centerX + size/2, centerY);
+            ctx.stroke();
+
+            // Diagonal lines
+            ctx.beginPath();
+            ctx.moveTo(centerX - size/2, centerY);
+            ctx.lineTo(centerX, centerY - size/2);
+            ctx.lineTo(centerX + size/2, centerY);
+            ctx.lineTo(centerX, centerY + size/2);
+            ctx.lineTo(centerX - size/2, centerY);
+            ctx.moveTo(centerX, centerY - size/2);
+            ctx.lineTo(centerX, centerY + size/2);
+            ctx.moveTo(centerX - size/2, centerY);
+            ctx.lineTo(centerX + size/2, centerY);
+            ctx.stroke();
+
+            // House positions
+            const housePositions = [
+                { x: centerX, y: centerY - size/4 - 40 },
+                { x: centerX + size/8, y: centerY - size/4 - 20 },
+                { x: centerX + size/4, y: centerY - size/8 },
+                { x: centerX + size/4 + 20, y: centerY },
+                { x: centerX + size/4, y: centerY + size/8 },
+                { x: centerX + size/8, y: centerY + size/4 + 20 },
+                { x: centerX, y: centerY + size/4 + 40 },
+                { x: centerX - size/8, y: centerY + size/4 + 20 },
+                { x: centerX - size/4, y: centerY + size/8 },
+                { x: centerX - size/4 - 20, y: centerY },
+                { x: centerX - size/4, y: centerY - size/8 },
+                { x: centerX - size/8, y: centerY - size/4 - 20 }
+            ];
+
+            // Draw house numbers
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'center';
+            housePositions.forEach((pos, i) => {
+                ctx.fillText((i + 1).toString(), pos.x, pos.y);
+            });
+
+            // Group planets by Navamsa sign
+            const navamsaGroups = {};
+            const zodiacOrder = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", 
+                                "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+            
+            data.planets.forEach(planet => {
+                const navSign = planet.navamsa_sign;
+                if (!navamsaGroups[navSign]) {
+                    navamsaGroups[navSign] = [];
+                }
+                navamsaGroups[navSign].push(planet);
+            });
+
+            // Draw planets in Navamsa houses
+            ctx.font = 'bold 14px Arial';
+            Object.keys(navamsaGroups).forEach(sign => {
+                const signIdx = zodiacOrder.indexOf(sign);
+                const pos = housePositions[signIdx];
+                const planetsInSign = navamsaGroups[sign];
+                
+                planetsInSign.forEach((planet, idx) => {
+                    ctx.fillStyle = '#a78bfa';
+                    const offset = idx * 15;
+                    ctx.fillText(planet.symbol, pos.x, pos.y + 20 + offset);
+                });
+            });
+
+            // Label
+            ctx.fillStyle = '#8b5cf6';
+            ctx.font = 'bold 18px Arial';
+            ctx.fillText('D9', centerX, centerY - size/4 - 60);
+        }
+
+        // ============ Display Functions ============
+        function displayPlanets(planets) {
+            const grid = document.getElementById('planetsGrid');
+            grid.innerHTML = '';
+
+            planets.forEach(planet => {
+                const strengthColor = planet.strength > 70 ? '#10b981' : 
+                                     planet.strength > 50 ? '#f59e0b' : '#ef4444';
+
+                const badges = [];
+                if (planet.exalted) badges.push('<span class="badge badge-exalted">Exalted</span>');
+                if (planet.debilitated) badges.push('<span class="badge badge-debilitated">Debilitated</span>');
+                if (planet.own_sign) badges.push('<span class="badge badge-own">Own Sign</span>');
+                if (planet.retrograde) badges.push('<span class="badge badge-retrograde">Retrograde ℞</span>');
+                if (planet.combust) badges.push('<span class="badge badge-combust">Combust</span>');
+
+                const card = `
+                    <div class="planet-card">
+                        <div class="planet-header">
+                            <div class="planet-name">
+                                <span class="planet-symbol">${planet.symbol}</span>
+                                ${planet.name}
+                            </div>
+                            <div class="planet-strength">
+                                <span>${planet.strength}%</span>
+                                <div class="strength-bar">
+                                    <div class="strength-fill" style="width: ${planet.strength}%; background: ${strengthColor};"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="planet-details">
+                            <div class="planet-detail">
+                                <div class="label">Sign</div>
+                                <div class="value">${planet.sign}</div>
+                            </div>
+                            <div class="planet-detail">
+                                <div class="label">House</div>
+                                <div class="value">${planet.house}</div>
+                            </div>
+                            <div class="planet-detail">
+                                <div class="label">Nakshatra</div>
+                                <div class="value">${planet.nakshatra}</div>
+                            </div>
+                            <div class="planet-detail">
+                                <div class="label">Degree</div>
+                                <div class="value">${planet.degree}°</div>
+                            </div>
+                            <div class="planet-detail">
+                                <div class="label">Lord</div>
+                                <div class="value">${planet.nakshatra_lord}</div>
+                            </div>
+                            <div class="planet-detail">
+                                <div class="label">Nature</div>
+                                <div class="value">${planet.functional_benefic_malefic}</div>
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            ${badges.join(' ')}
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function displayHouses(houses) {
+            const tbody = document.getElementById('housesTableBody');
+            tbody.innerHTML = '';
+
+            houses.forEach(house => {
+                const row = `
+                    <tr>
+                        <td><strong>${house.house_number}</strong></td>
+                        <td>${house.sign}</td>
+                        <td>${house.planets_in_house.join(', ') || 'Empty'}</td>
+                        <td style="color: var(--text-muted); font-size: 0.9rem;">${house.meaning}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function displayYogas(yogas) {
+            const grid = document.getElementById('yogasGrid');
+            grid.innerHTML = '';
+
+            if (yogas.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: var(--text-muted);">No major yogas detected</p>';
+                return;
+            }
+
+            yogas.forEach(yoga => {
+                const card = `
+                    <div class="yoga-card">
+                        <div class="yoga-name">${yoga.name}</div>
+                        <div class="yoga-description">${yoga.description}</div>
+                        <div class="yoga-effects">Effects: ${yoga.effects}</div>
+                        <span class="yoga-strength">${yoga.strength}</span>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function displayDasha(dasha) {
+            const timeline = document.getElementById('dashaTimeline');
+            timeline.innerHTML = '';
+
+            // Current dasha highlight
+            const currentInfo = `
+                <div class="insight-block">
+                    <h3 style="color: var(--success-color);">📍 Current Period</h3>
+                    <p style="font-size: 1.1rem; margin-top: 0.5rem;">
+                        <strong>${dasha.current_mahadasha} Mahadasha</strong> with 
+                        <strong>${dasha.current_antardasha} Antardasha</strong><br>
+                        <span style="color: var(--text-muted);">${dasha.remaining_years} years remaining in this Mahadasha</span>
+                    </p>
+                </div>
+            `;
+            timeline.innerHTML += currentInfo;
+
+            // Timeline
+            dasha.timeline.forEach((period, index) => {
+                const isCurrent = period.dasha === dasha.current_mahadasha;
+                const item = `
+                    <div class="dasha-item ${isCurrent ? 'current' : ''}">
+                        <div class="dasha-planet">${period.dasha} Mahadasha${isCurrent ? ' (Current)' : ''}</div>
+                        <div class="dasha-period">${period.years} years</div>
+                        ${period.antardashas ? `
+                            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                                <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">Antardasha periods:</div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                    ${period.antardashas.slice(0, 6).map(ad => 
+                                        `<span style="background: var(--dark-bg); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.85rem;">
+                                            ${ad.planet} (${ad.years}y)
+                                        </span>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                timeline.innerHTML += item;
+
+                if (index === 5) return; // Show only first 6 periods
+            });
+        }
+
+        function displayAspects(aspects) {
+            const container = document.getElementById('aspectsContainer');
+            container.innerHTML = '';
+
+            if (aspects.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">No special aspects detected</p>';
+                return;
+            }
+
+            aspects.forEach(aspect => {
+                const card = `
+                    <div class="aspect-card">
+                        <div class="aspect-planets">${aspect.from} ➜ ${aspect.to}</div>
+                        <div class="aspect-details">
+                            Type: ${aspect.type}<br>
+                            Distance: ${aspect.house_distance} houses<br>
+                            Strength: ${aspect.strength}<br>
+                            Nature: ${aspect.benefic}
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        function displayInsights(insights) {
+            const container = document.getElementById('insightsContainer');
+            container.innerHTML = '';
+
+            if (!insights) {
+                container.innerHTML = '<p class="text-center">AI insights not available</p>';
+                return;
+            }
+
+            const sections = [
+                { key: 'overview', title: '🌟 Overview', icon: '🌟' },
+                { key: 'career', title: '💼 Career & Professional Life', icon: '💼' },
+                { key: 'wealth', title: '💰 Wealth & Finances', icon: '💰' },
+                { key: 'love', title: '❤️ Love & Relationships', icon: '❤️' },
+                { key: 'health', title: '🏥 Health & Wellness', icon: '🏥' },
+                { key: 'spiritual', title: '🕉️ Spiritual Path', icon: '🕉️' },
+                { key: 'timing', title: '⏰ Current Timing', icon: '⏰' },
+                { key: 'remedies', title: '💊 Remedies & Recommendations', icon: '💊' }
+            ];
+
+            sections.forEach(section => {
+                if (insights[section.key]) {
+                    const block = `
+                        <div class="insights-section">
+                            <div class="insight-block">
+                                <div class="insight-title">${section.icon} ${section.title}</div>
+                                <div class="insight-content">${formatInsightText(insights[section.key])}</div>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += block;
+                }
+            });
+        }
+
+        function formatInsightText(text) {
+            // Convert markdown-style formatting to HTML
+            text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            text = text.replace(/\n\n/g, '</p><p>');
+            text = text.replace(/\n- /g, '<br>• ');
+            text = text.replace(/\n\d+\. /g, '<br>');
+            return `<p>${text}</p>`;
+        }
+
+        // ============ Tab Switching ============
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ============ Export PDF ============
+        function exportPDF() {
+            window.print();
+        }
+
+        // ============ Auto-scroll to form ============
+        window.addEventListener('load', () => {
+            console.log('Cosmic Destiny Kundli App Loaded ✨');
+        });
+    </script>
+</body>
+</html>
